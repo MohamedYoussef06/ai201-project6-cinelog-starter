@@ -10,6 +10,7 @@ from services.watchlist_service import (
     remove_from_watchlist,
     get_watchlist,
     FilmNotFoundError,
+    AlreadyInWatchlistError,
     NotInWatchlistError,
 )
 
@@ -47,6 +48,8 @@ def add_film(user_id):
         return jsonify(entry.to_dict()), 201
     except FilmNotFoundError as e:
         return jsonify({"error": str(e)}), 404
+    except AlreadyInWatchlistError as e:
+        return jsonify({"error": str(e)}), 409
 
 
 @watchlist_bp.route("/<user_id>/remove", methods=["DELETE"])
